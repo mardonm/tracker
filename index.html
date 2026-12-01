@@ -720,12 +720,11 @@
       <form id="connectionForm">
         <label for="tokenInput">GitHub token</label>
         <input id="tokenInput" type="password" placeholder="GitHub token" aria-label="GitHub token" autocomplete="off" autocapitalize="none" spellcheck="false" required style="display:block;width:100%;margin:8px 0 12px;padding:12px;font:inherit;border:1px solid var(--line-strong);border-radius:10px">
-        <label style="display:block;margin:12px 0;font-size:.9rem"><input id="rememberToken" type="checkbox"> Remember on this device (only on a trusted phone)</label>
         <button id="connectButton" class="today-button" type="submit">Connect</button>
         <button id="forgetToken" class="today-button" type="button">Forget key</button>
       </form>
       <p id="tokenError" role="alert" hidden></p>
-      <p style="font-size:.8rem;color:var(--muted);line-height:1.6">No account screen. All three people can edit any name. Statuses are shared through GitHub and checked every 15 seconds while this tab is visible. Only the optional connection key is stored on this device. If the repository is public, its prayer history is public too. Anyone with this key can modify the repository. Without Remember, enter it again after reloading.</p>
+      <p style="font-size:.8rem;color:var(--muted);line-height:1.6">No account screen. All three people can edit any name. Statuses are shared through GitHub and checked every 15 seconds while this tab is visible. The connection key is automatically stored on this browser after successful verification. If the repository is public, its prayer history is public too. Anyone with this key can modify the repository. Use Forget key on a shared device to remove the stored key.</p>
     </section>
     <section class="calendar-card" aria-label="Prayer calendar">
       <div class="calendar-toolbar">
@@ -1365,7 +1364,7 @@
       button.disabled = false;
       try {
         localStorage.removeItem(TOKEN_STORAGE);
-        if (ready && document.getElementById("rememberToken").checked) localStorage.setItem(TOKEN_STORAGE, GITHUB_TOKEN);
+        if (ready) localStorage.setItem(TOKEN_STORAGE, GITHUB_TOKEN);
       } catch (_) { showToast("Key could not be remembered. It works for this tab only."); }
       if (ready) document.getElementById("connectionPanel").hidden = true;
     });
